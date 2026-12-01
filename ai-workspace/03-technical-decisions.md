@@ -1188,3 +1188,12 @@ De esta forma, el registro reflejará la evolución real del diseño y no única
 ---
 
 _Documento iniciado durante la fase de planificación, antes de implementar las funcionalidades de SaaS-O-Matic._
+
+## Decisiones humanas posteriores a v1.0.0
+
+### DT-022 — Adoptar el registro de decisiones e intervenciones de IA
+
+- **Fecha y responsable:** 2026-12-01, usuario responsable del proyecto.
+- **Decisión y motivo:** adoptar la propuesta de Codex de reutilizar este registro y el diario de desarrollo. Una instrucción persistente en la raíz y referencias cruzadas permiten atribuir el trabajo sin duplicar prompts ni verificaciones.
+- **Estado y alcance:** implementado en documentación. El usuario aprobó el sistema y reservó la aceptación final de los archivos para su revisión.
+- **Evidencia:** mensaje del usuario «Implementación del sistema de trazabilidad de IA», apartados «Cambios autorizados» y «Verificación». Véase [IA-001](04-development-log.md#ia-001).

@@ -4406,3 +4406,110 @@ La documentación debe permitir que una persona que nunca ha visto SaaS-O-Matic 
 ````
 
 </details>
+
+## Prompts de IA-001 — Sistema de trazabilidad
+
+<a id="ia-001-analisis"></a>
+
+### Análisis y mejora de la trazabilidad del desarrollo con IA
+
+```markdown
+# Análisis y mejora de la trazabilidad del desarrollo con IA
+
+Quiero mejorar la trazabilidad del desarrollo asistido por IA en SaaS-O-Matic, siguiendo las recomendaciones de Roams.
+
+
+
+El objetivo es distinguir claramente las decisiones humanas, las propuestas de ChatGPT y el trabajo realizado por Codex.
+
+### 1. Análisis
+
+Revisa la documentación actual del proyecto, especialmente los registros de interacciones con IA, y determina:
+
+- Qué decisiones humanas están documentadas.
+- Qué intervenciones de ChatGPT y Codex pueden identificarse.
+- Qué información falta para conseguir una trazabilidad fiable.
+- Qué documentación existente podemos reutilizar para evitar duplicidades.
+
+### 2. Propuesta
+
+Diseña un sistema sencillo basado en:
+
+- `AGENTS.md`: instrucciones persistentes para Codex.
+- Un registro de decisiones humanas y sus justificaciones.
+- Un registro cronológico de intervenciones de IA con instrucciones, acciones y resultados.
+
+El sistema debe permitir identificar responsables, conservar evidencias y registrar las verificaciones realizadas.
+
+### 3. Reglas
+
+- No inventes decisiones, fechas, intervenciones ni aprobaciones.
+- Diferencia los registros históricos de los que se creen a partir de ahora.
+- No atribuyas a ChatGPT o Codex acciones que no puedan verificarse.
+- Prioriza una documentación breve, clara y fácil de mantener.
+- No modifiques código funcional ni archivos existentes.
+- No hagas commits ni operaciones sobre Git.
+
+### 4. Resultado esperado
+
+Presenta:
+
+1. Diagnóstico de la trazabilidad actual.
+2. Estructura de documentación recomendada.
+3. Plantilla para registrar decisiones humanas.
+4. Plantilla para registrar intervenciones de IA.
+5. Reglas que incluirías en `AGENTS.md`.
+6. Ejemplo práctico de cómo documentaríamos una nueva tarea.
+
+**Esta fase es exclusivamente de análisis. No crees ni modifiques archivos hasta que apruebe tu propuesta.**
+```
+
+<a id="ia-001-implementacion"></a>
+
+### Implementación del sistema de trazabilidad de IA
+
+```markdown
+# Implementación del sistema de trazabilidad de IA
+
+Apruebo la propuesta de trazabilidad que has presentado para SaaS-O-Matic, con las siguientes indicaciones.
+
+## Objetivo
+
+Mejorar la documentación del desarrollo asistido por IA para distinguir claramente las decisiones humanas, las propuestas de ChatGPT y las intervenciones de Codex.
+
+## Cambios autorizados
+
+1. Crear un `AGENTS.md` breve en la raíz del repositorio con las reglas persistentes del proyecto y las normas de trazabilidad propuestas.
+2. Adaptar `ai-workspace/03-technical-decisions.md` para continuar registrando decisiones humanas con identificadores `DT-…`, justificación y evidencias.
+3. Adaptar `ai-workspace/04-development-log.md` añadiendo una sección claramente diferenciada para las mejoras posteriores a `v1.0.0`, utilizando identificadores `IA-…`.
+4. Documentar la intervención actual como primera entrada del nuevo sistema, indicando su fecha real, la instrucción recibida, el análisis realizado y las evidencias disponibles.
+
+## Requisitos adicionales
+
+- Conservar los prompts originales relevantes o referencias precisas a ellos.
+- Distinguir los estados **propuesto**, **implementado** y **validado**.
+- Separar claramente las aportaciones de ChatGPT, Codex y las decisiones humanas.
+- Registrar quién ejecutó las pruebas y quién aceptó cada cambio.
+- No atribuir aprobaciones humanas que no hayan sido expresamente comunicadas.
+- Mantener intactos los registros históricos anteriores a esta mejora.
+
+## Restricciones
+
+- No modificar código funcional ni la arquitectura.
+- No crear documentación redundante.
+- No reescribir los registros históricos.
+- No realizar commits, push, merge ni operaciones que afecten a `main` o `v1.0.0`.
+- Trabajar únicamente en la rama `entrevista-roams`.
+
+## Verificación
+
+Al terminar:
+
+1. Enumera los archivos creados o modificados.
+2. Resume las reglas incorporadas a `AGENTS.md`.
+3. Comprueba que los nuevos registros tienen una estructura consistente.
+4. Verifica que la documentación histórica se ha conservado.
+5. Presenta el diff para mi revisión.
+
+No realices ningún commit. La aceptación final de los cambios la haré yo después de revisarlos.
+```

@@ -390,3 +390,22 @@ Los comandos se contrastaron con `scripts/setup.mjs`, `scripts/dev.mjs` y `scrip
 No se modificaron archivos de código, bases de datos ni scripts. No se crearon commits ni se publicaron cambios.
 
 ---
+
+## Mejoras posteriores a v1.0.0
+
+<a id="ia-001"></a>
+
+### IA-001 — Diseñar e incorporar la trazabilidad documental
+
+- **Fecha, solicitante y herramienta:** 2026-12-01. El usuario encargó el análisis y después autorizó a Codex a aplicar la propuesta.
+- **Instrucciones originales:** [Análisis y mejora de la trazabilidad del desarrollo con IA](02-ai-prompts.md#ia-001-analisis) y [Implementación del sistema de trazabilidad de IA](02-ai-prompts.md#ia-001-implementacion).
+- **Propuesto:** Codex contrastó la interacción 02 de [los prompts históricos](02-ai-prompts.md), la decisión DT-020 y el [caso del historial paginado](ai-development-log.md). Identificó qué podía atribuirse y propuso enlazar decisiones, acciones y comprobaciones. Según el usuario, ChatGPT ayudó a diseñar la metodología y redactó los dos prompts enviados a Codex. El usuario comunicó esta autoría en «Revisión final de la trazabilidad IA-001». Codex verificó en el chat la revisión de las propuestas y la autorización del usuario para implementarlas. Codex realizó el análisis documental y los cambios descritos en el apartado siguiente.
+- **Implementado:** Codex creó [AGENTS.md](../AGENTS.md) y añadió las secciones posteriores a la entrega en los registros 03 y 04. La decisión humana y su justificación constan en [DT-022](03-technical-decisions.md#dt-022--adoptar-el-registro-de-decisiones-e-intervenciones-de-ia).
+- **Validado — alcance documental:** Codex comprobó la rama, la conservación byte a byte del contenido previo y las referencias entre ambas entradas. Pruebas de software: sin ejecutar, por tratarse de documentación.
+- **Aceptación final:** revisión del usuario final realizada.
+
+### IA-002 — Reservar al usuario las operaciones de Git y GitHub
+
+- **Instrucción y responsable:** el usuario definió sus preferencias en «Actualización de AGENTS.md — Gestión de Git y GitHub».
+- **Implementado:** Codex incorporó las reglas en [AGENTS.md](../AGENTS.md) y comprobó el contenido guardado.
+- **Validado y aceptado:** el 2026-12-01, tras revisar el archivo, el usuario comunicó la aceptación final en este chat: «He revisado los cambios realizados en `AGENTS.md` y apruebo el resultado».
