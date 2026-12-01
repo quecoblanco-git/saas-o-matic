@@ -29,12 +29,11 @@ export async function createCustomer(input: CreateCustomerInput) {
       },
     });
   } catch (error) {
+    // Traduce la infracción de unicidad de Prisma a un error de negocio.
+    // Customer solo tiene una restricción UNIQUE: país + identificador fiscal.
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === "P2002" &&
-      Array.isArray(error.meta?.target) &&
-      error.meta.target.includes("country") &&
-      error.meta.target.includes("taxId")
+      error.code === "P2002"
     ) {
       throw new DuplicateCustomerError();
     }

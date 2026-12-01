@@ -85,4 +85,25 @@ describe("createCustomer", () => {
       message: "A customer with this tax ID already exists in this country",
     });
   });
+
+  it("recognizes a P2002 duplicate without meta.target", async () => {
+    // Reproduce el formato observado con Prisma 7 y SQLite.
+    const duplicateError = new Prisma.PrismaClientKnownRequestError(
+      "Unique constraint failed",
+      {
+        code: "P2002",
+        clientVersion: "7.10.1",
+        meta: {
+          modelName: "Customer",
+        },
+      },
+    );
+
+    createMock.mockRejectedValue(duplicateError);
+
+    await expect(createCustomer(validCustomer)).rejects.toMatchObject({
+      name: "DuplicateCustomerError",
+      message: "A customer with this tax ID already exists in this country",
+    });
+  });
 });
